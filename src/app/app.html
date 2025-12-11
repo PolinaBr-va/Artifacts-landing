@@ -1,37 +1,309 @@
-<div class="app-container">
-
-  <!-- Header -->
-   <div class="header-container">
+<header class="header">
+  <div class="container">
+    <div class="header-content">
       <div class="header-logo">
-        <img src="../assets/logo/logo.png" alt="F&B logotip">
+        <img src="assets/logo/logo.svg" alt="logo" />
       </div>
 
-      <nav class="nav-container">
-        <ul>
-        <li>
-          <a href="#">Каталог</a>
-        </li>
-        <li>
-          <a href="#">Галерея</a>
-        </li>
-        <li>
-          <a href="#">О лаборатории</a>
-        </li>
-        <li>
-          <a href="#">Контакты</a>
-        </li>
-      </ul>
-      </nav>
-      
-      <span class="search-icon">
-        <svg></svg>
-        <img src="assets/logo/search.svgт" alt="">
-      </span>
+      <button class="burger" (click)="toggleMenu()" [class.open]="menuOpen">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-      <span class="login-icon">
-        <img src="../assets/logo/log-in.svg" alt="">
-      </span>
-    
+      <div class="nav-block">
+        <nav class="nav" [class.open]="menuOpen">
+          <ul>
+            <li><a href="#" class="custom-cursor">Каталог</a></li>
+            <li><a href="#" class="custom-cursor">Галерея</a></li>
+            <li><a href="#" class="custom-cursor">О лаборатории</a></li>
+            <li><a href="#" class="custom-cursor">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="header-icons">
+        <a href="#" class="icons-link custom-cursor">
+          <img src="assets/icons/search.svg" />
+        </a>
+        <a href="#" class="icons-link custom-cursor">
+          <img src="assets/icons/log-in.svg" />
+        </a>
+      </div>
+    </div>
   </div>
+</header>
 
-</div>
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>
+          Крупнейшая коллекция <br />
+          природных артефактов
+        </h1>
+        <p>
+          Являясь всего лишь частью общей картины, интерактивные прототипы, которые представляют
+          собой яркий пример европейского типа политической и социальной культуры.
+        </p>
+
+        <a class="btn-group custom-cursor" href="#catalog1">
+          <span class="explore-span">Исследовать</span>
+          <svg
+            width="43"
+            height="17"
+            viewBox="0 0 44 15"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M43.7071 8.07106C44.0976 7.68054 44.0976 7.04737 43.7071 6.65685L37.3431 0.292885C36.9526 -0.0976396 36.3195 -0.0976396 35.9289 0.292885C35.5384 0.683409 35.5384 1.31657 35.9289 1.7071L41.5858 7.36395L35.9289 13.0208C35.5384 13.4113 35.5384 14.0445 35.9289 14.435C36.3195 14.8255 36.9526 14.8255 37.3431 14.435L43.7071 8.07106ZM0 8.36395L43 8.36395V6.36395L0 6.36395L0 8.36395Z"
+              fill="#BAE249"
+            />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog" id="catalog1">
+    <div class="container">
+      @if (!isCarouselActive) {
+      <div class="catalog-grid">
+        @for (item of items; let i = $index; track $index) {
+        <div class="card">
+          <img [src]="item.img" alt="" />
+          <div class="card-content">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+            <button class="btn-more">Подробнее</button>
+          </div>
+        </div>
+        }
+      </div>
+      } @if (isCarouselActive) {
+      <div class="carousel-container container">
+        <div #itemsCarousel class="carousel">
+          @for (item of items; let i = $index; track $index) {
+          <div class="carousel-cell">
+            <div class="card">
+              <img [src]="item.img" [alt]="item.title" loading="lazy" />
+              <div class="card-content">
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.text }}</p>
+                <button class="btn-more">Подробнее</button>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+
+      <div class="dots">
+        @for (item of items; let i = $index; track $index) {
+        <div class="dot" [class.active]="currentSlide === i" (click)="goToSlide(i)"></div>
+        }
+      </div>
+      }
+
+      <div class="catalog-pages">
+        <button type="button" class="page-btn custom-cursor" (click)="prevPage()">
+          <svg
+            width="26"
+            height="15"
+            viewBox="0 0 26 15"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M0.292892 6.65691C-0.0976315 7.04743 -0.0976315 7.6806 0.292892 8.07112L6.65685 14.4351C7.04738 14.8256 7.68054 14.8256 8.07107 14.4351C8.46159 14.0446 8.46159 13.4114 8.07107 13.0209L2.41421 7.36401L8.07107 1.70716C8.46159 1.31664 8.46159 0.68347 8.07107 0.292946C7.68054 -0.0975785 7.04738 -0.0975785 6.65685 0.292946L0.292892 6.65691ZM26 7.36401V6.36401L1 6.36401V7.36401V8.36401L26 8.36401V7.36401Z"
+              fill="#899D9D"
+            />
+          </svg>
+        </button>
+
+        <div class="page-num">
+          <span>{{ currentPage }} из {{ totalPages }}</span>
+        </div>
+
+        <button type="button" class="page-btn custom-cursor" (click)="nextPage()">
+          <svg
+            width="26"
+            height="15"
+            viewBox="0 0 26 15"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M25.7071 8.07112C26.0976 7.6806 26.0976 7.04743 25.7071 6.65691L19.3431 0.292948C18.9526 -0.0975769 18.3195 -0.0975769 17.9289 0.292947C17.5384 0.683472 17.5384 1.31664 17.9289 1.70716L23.5858 7.36402L17.9289 13.0209C17.5384 13.4114 17.5384 14.0446 17.9289 14.4351C18.3195 14.8256 18.9526 14.8256 19.3431 14.4351L25.7071 8.07112ZM-8.74228e-08 8.36401L25 8.36402L25 6.36402L8.74228e-08 6.36401L-8.74228e-08 8.36401Z"
+              fill="#899D9D"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="new">
+    <div class="container">
+      <h2>Новые артефакты</h2>
+      <div class="new-content">
+        <div class="new-gallery">
+          <img src="assets/images/new.png" alt="" />
+        </div>
+        <div class="sidebar">
+          <h3>{{ sidebar.title }}</h3>
+          <p class="sidebar-text">{{ sidebar.text }}</p>
+
+          <button type="button" class="btn-group-sidebar custom-cursor">
+            <span class="next-span">Читать далее</span>
+            <svg
+              width="43"
+              height="17"
+              viewBox="0 0 44 15"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M43.7071 8.07112C44.0976 7.6806 44.0976 7.04743 43.7071 6.65691L37.3431 0.292946C36.9526 -0.0975784 36.3195 -0.0975784 35.9289 0.292946C35.5384 0.68347 35.5384 1.31664 35.9289 1.70716L41.5858 7.36401L35.9289 13.0209C35.5384 13.4114 35.5384 14.0446 35.9289 14.4351C36.3195 14.8256 36.9526 14.8256 37.3431 14.4351L43.7071 8.07112ZM0 7.36401L0 8.36401L43 8.36401V7.36401V6.36401L0 6.36401L0 7.36401Z"
+                fill="#0B1919"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="help">
+    <div class="container">
+      <div class="help-content">
+        <h2>Помочь проекту</h2>
+        <p>
+          Равным образом, экономическая повестка сегодняшнего дня не даёт нам иного выбора, кроме
+          определения прогресса профессионального сообщества. Как принято считать, элементы
+          политического процесса рассмотрены исключительно в разрезе маркетинговых и финансовых
+          предпосылок.
+        </p>
+      </div>
+      <div class="help-form">
+        <form class="form" [formGroup]="helpForm" (ngSubmit)="sendForm()">
+          @let nameCtrl = helpForm.get('name'); @if (nameCtrl && nameCtrl.invalid &&
+          nameCtrl.touched) {
+          <div class="error">Неверное имя</div>
+          }
+
+          <label class="input-label" for="name">Имя</label>
+          <input id="name" type="text" formControlName="name" placeholder="Имя" />
+
+          @let emailCtrl = helpForm.get('email'); @if (emailCtrl && emailCtrl.invalid &&
+          emailCtrl.touched) {
+          <div class="error">Неверный email</div>
+          }
+
+          <label class="input-label" for="email">Имя</label>
+          <input id="email" type="email" formControlName="email" placeholder="Эл. почта" />
+
+          <button class="help-btn custom-cursor" type="submit" [disabled]="helpForm.invalid">
+            Отправить
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-icons">
+      <a href="https://www.youtube.com/" target="_blank" class="social-link custom-cursor">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g clip-path="url(#clip0_13_14)">
+            <path
+              d="M21.543 6.498C22 8.28 22 12 22 12C22 12 22 15.72 21.543 17.502C21.289 18.487 20.546 19.262 19.605 19.524C17.896 20 12 20 12 20C12 20 6.107 20 4.395 19.524C3.45 19.258 2.708 18.484 2.457 17.502C2 15.72 2 12 2 12C2 12 2 8.28 2.457 6.498C2.711 5.513 3.454 4.738 4.395 4.476C6.107 4 12 4 12 4C12 4 17.896 4 19.605 4.476C20.55 4.742 21.292 5.516 21.543 6.498ZM10 15.5L16 12L10 8.5V15.5Z"
+              fill="#899D9D"
+            />
+          </g>
+          <defs>
+            <clipPath id="clip0_13_14">
+              <rect width="24" height="24" fill="white" />
+            </clipPath>
+          </defs>
+        </svg>
+      </a>
+
+      <a href="https://instagram.com" target="_blank" class="social-link custom-cursor">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g clip-path="url(#clip0_13_11)">
+            <path
+              d="M12 2C14.717 2 15.056 2.01 16.122 2.06C17.187 2.11 17.912 2.277 18.55 2.525C19.21 2.779 19.766 3.123 20.322 3.678C20.8305 4.1779 21.224 4.78259 21.475 5.45C21.722 6.087 21.89 6.813 21.94 7.878C21.987 8.944 22 9.283 22 12C22 14.717 21.99 15.056 21.94 16.122C21.89 17.187 21.722 17.912 21.475 18.55C21.2247 19.2178 20.8311 19.8226 20.322 20.322C19.822 20.8303 19.2173 21.2238 18.55 21.475C17.913 21.722 17.187 21.89 16.122 21.94C15.056 21.987 14.717 22 12 22C9.283 22 8.944 21.99 7.878 21.94C6.813 21.89 6.088 21.722 5.45 21.475C4.78233 21.2245 4.17753 20.8309 3.678 20.322C3.16941 19.8222 2.77593 19.2175 2.525 18.55C2.277 17.913 2.11 17.187 2.06 16.122C2.013 15.056 2 14.717 2 12C2 9.283 2.01 8.944 2.06 7.878C2.11 6.812 2.277 6.088 2.525 5.45C2.77524 4.78218 3.1688 4.17732 3.678 3.678C4.17767 3.16923 4.78243 2.77573 5.45 2.525C6.088 2.277 6.812 2.11 7.878 2.06C8.944 2.013 9.283 2 12 2ZM12 7C10.6739 7 9.40215 7.52678 8.46447 8.46447C7.52678 9.40215 7 10.6739 7 12C7 13.3261 7.52678 14.5979 8.46447 15.5355C9.40215 16.4732 10.6739 17 12 17C13.3261 17 14.5979 16.4732 15.5355 15.5355C16.4732 14.5979 17 13.3261 17 12C17 10.6739 16.4732 9.40215 15.5355 8.46447C14.5979 7.52678 13.3261 7 12 7ZM18.5 6.75C18.5 6.41848 18.3683 6.10054 18.1339 5.86612C17.8995 5.6317 17.5815 5.5 17.25 5.5C16.9185 5.5 16.6005 5.6317 16.3661 5.86612C16.1317 6.10054 16 6.41848 16 6.75C16 7.08152 16.1317 7.39946 16.3661 7.63388C16.6005 7.8683 16.9185 8 17.25 8C17.5815 8 17.8995 7.8683 18.1339 7.63388C18.3683 7.39946 18.5 7.08152 18.5 6.75ZM12 9C12.7956 9 13.5587 9.31607 14.1213 9.87868C14.6839 10.4413 15 11.2044 15 12C15 12.7956 14.6839 13.5587 14.1213 14.1213C13.5587 14.6839 12.7956 15 12 15C11.2044 15 10.4413 14.6839 9.87868 14.1213C9.31607 13.5587 9 12.7956 9 12C9 11.2044 9.31607 10.4413 9.87868 9.87868C10.4413 9.31607 11.2044 9 12 9Z"
+              fill="#899D9D"
+            />
+          </g>
+          <defs>
+            <clipPath id="clip0_13_11">
+              <rect width="24" height="24" fill="white" />
+            </clipPath>
+          </defs>
+        </svg>
+      </a>
+
+      <a href="https://facebook.com" target="_blank" class="social-link custom-cursor">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g clip-path="url(#clip0_13_5)">
+            <path
+              d="M15.402 21V14.034H17.735L18.084 11.326H15.402V9.598C15.402 8.814 15.62 8.279 16.744 8.279H18.178V5.857C17.4838 5.78334 16.7861 5.74762 16.088 5.75C14.021 5.75 12.606 7.012 12.606 9.33V11.326H10.268V14.034H12.606V21H4C3.73478 21 3.48043 20.8946 3.29289 20.7071C3.10536 20.5196 3 20.2652 3 20V4C3 3.73478 3.10536 3.48043 3.29289 3.29289C3.48043 3.10536 3.73478 3 4 3H20C20.2652 3 20.5196 3.10536 20.7071 3.29289C20.8946 3.48043 21 3.73478 21 4V20C21 20.2652 20.8946 20.5196 20.7071 20.7071C20.5196 20.8946 20.2652 21 20 21H15.402Z"
+              fill="#899D9D"
+            />
+          </g>
+          <defs>
+            <clipPath id="clip0_13_5">
+              <rect width="24" height="24" fill="white" />
+            </clipPath>
+          </defs>
+        </svg>
+      </a>
+
+      <a href="https://twitter.com" target="_blank" class="social-link custom-cursor">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g clip-path="url(#clip0_13_8)">
+            <path
+              d="M22.162 5.65593C21.3986 5.99362 20.589 6.2154 19.76 6.31393C20.6337 5.79136 21.2877 4.96894 21.6 3.99993C20.78 4.48793 19.881 4.82993 18.944 5.01493C18.3146 4.34151 17.4804 3.89489 16.5709 3.74451C15.6615 3.59413 14.7279 3.74842 13.9153 4.18338C13.1026 4.61834 12.4564 5.30961 12.0771 6.14972C11.6978 6.98983 11.6067 7.93171 11.818 8.82893C10.1551 8.74558 8.52832 8.31345 7.04328 7.56059C5.55823 6.80773 4.24812 5.75097 3.19799 4.45893C2.82628 5.09738 2.63095 5.82315 2.63199 6.56193C2.63199 8.01193 3.36999 9.29293 4.49199 10.0429C3.828 10.022 3.17862 9.84271 2.59799 9.51993V9.57193C2.59819 10.5376 2.93236 11.4735 3.54384 12.221C4.15532 12.9684 5.00647 13.4814 5.95299 13.6729C5.33661 13.84 4.6903 13.8646 4.06299 13.7449C4.32986 14.5762 4.85 15.3031 5.55058 15.824C6.25117 16.3449 7.09712 16.6337 7.96999 16.6499C7.10247 17.3313 6.10917 17.8349 5.04687 18.1321C3.98458 18.4293 2.87412 18.5142 1.77899 18.3819C3.69069 19.6114 5.91609 20.264 8.18899 20.2619C15.882 20.2619 20.089 13.8889 20.089 8.36193C20.089 8.18193 20.084 7.99993 20.076 7.82193C20.8949 7.23009 21.6016 6.49695 22.163 5.65693L22.162 5.65593Z"
+              fill="#899D9D"
+            />
+          </g>
+          <defs>
+            <clipPath id="clip0_13_8">
+              <rect width="24" height="24" fill="white" />
+            </clipPath>
+          </defs>
+        </svg>
+      </a>
+    </div>
+    <p class="footer-text">© 2025 F & B</p>
+  </div>
+</footer>
