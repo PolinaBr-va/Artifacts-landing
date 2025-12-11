@@ -1,1 +1,24 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+  background-color: #1d2f30;
+}
+
+@font-face {
+  font-family: 'PlayfairDisplay Bold';
+  src: url(./assets/fonts/PlayfairDisplay-Bold.ttf) format('.ttf');
+}
+
+@font-face {
+  font-family: 'PlayfairDisplay Regular';
+  src: url(./assets/fonts/PlayfairDisplay-Regular.ttf) format('.ttf');
+}
+
+@font-face {
+  font-family: 'OpenSans Bold';
+  src: url(./assets/fonts/OpenSans-Bold.ttf) format('.ttf');
+}
+
+@font-face {
+  font-family: 'OpenSans Regular';
+  src: url(./assets/fonts/OpenSans-Regular.ttf) format('.ttf');
+}
