@@ -22,7 +22,7 @@ interface CatalogItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ReactiveFormsModule],
   templateUrl: './app.html',
-  styleUrl: './app.css',
+  styleUrl: './app.scss',
 })
 export class App implements AfterViewInit, OnDestroy {
   menuOpen = false;
